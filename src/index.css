@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smooth scrolling for anchor-link navigation */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Thin, dark-themed scrollbar to match the console aesthetic */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #080d17;
+}
+::-webkit-scrollbar-thumb {
+  background: #22314f;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #22d3ee;
+}
+
+@layer components {
+  /* Reusable "eyebrow" label used above section headings, styled like
+     a terminal prompt / log-line tag to reinforce the network theme */
+  .section-tag {
+    @apply inline-flex items-center gap-2 font-mono text-xs tracking-widest text-signal uppercase;
+  }
+  .section-tag::before {
+    content: "//";
+    @apply text-ink-faint;
+  }
+
+  /* Standard section heading style */
+  .section-heading {
+    @apply font-display text-3xl sm:text-4xl font-semibold text-ink mt-2 mb-4;
+  }
+
+  /* Card surface used across Skills / Projects / Experience */
+  .panel {
+    @apply bg-surface border border-surface-border rounded-xl transition-all duration-300;
+  }
+  .panel:hover {
+    @apply border-signal/50 -translate-y-1 shadow-[0_10px_30px_-10px_rgba(34,211,238,0.25)];
+  }
+
+  /* Primary call-to-action button */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-signal text-base font-semibold
+           hover:bg-signal-bright transition-colors duration-300;
+  }
+
+  /* Secondary / outline button */
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-surface-border text-ink
+           hover:border-signal hover:text-signal transition-colors duration-300;
+  }
+}
